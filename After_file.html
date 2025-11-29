@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing Cards</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .pricing-cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        width: 100%;
+      }
+
+      .pricing-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pricing-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+      }
+
+      .pricing-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .pricing-card--popular {
+        border: 2px solid #667eea;
+        transform: scale(1.05);
+      }
+
+      .pricing-card--popular:hover {
+        transform: scale(1.05) translateY(-10px);
+      }
+
+      .pricing-card__header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .pricing-card__title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2d3748;
+        margin-bottom: 15px;
+      }
+
+      .pricing-card__price {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #667eea;
+        margin-bottom: 5px;
+      }
+
+      .pricing-card__period {
+        color: #718096;
+        font-size: 0.9rem;
+      }
+
+      .pricing-card__features {
+        list-style: none;
+        margin-bottom: 30px;
+      }
+
+      .pricing-card__feature {
+        padding: 12px 0;
+        border-bottom: 1px solid #e2e8f0;
+        color: #4a5568;
+        display: flex;
+        align-items: center;
+      }
+
+      .pricing-card__feature:last-child {
+        border-bottom: none;
+      }
+
+      .pricing-card__feature::before {
+        content: "✓";
+        color: #48bb78;
+        font-weight: bold;
+        margin-right: 10px;
+      }
+
+      .pricing-card__feature--disabled {
+        color: #a0aec0;
+      }
+
+      .pricing-card__feature--disabled::before {
+        content: "✕";
+        color: #e53e3e;
+      }
+
+      .pricing-card__button {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .pricing-card__button:hover {
+        background: linear-gradient(90deg, #5a6fd8, #6a4190);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .pricing-card__button:active {
+        transform: translateY(0);
+      }
+
+      .pricing-card__popular-badge {
+        position: absolute;
+        top: 20px;
+        right: -30px;
+        background: #667eea;
+        color: white;
+        padding: 8px 40px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        transform: rotate(45deg);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .pricing-cards-container {
+          grid-template-columns: 1fr;
+          max-width: 400px;
+        }
+
+        .pricing-card--popular {
+          transform: scale(1);
+        }
+
+        .pricing-card--popular:hover {
+          transform: translateY(-10px);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .pricing-card {
+          padding: 30px 20px;
+        }
+
+        .pricing-card__price {
+          font-size: 2.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pricing-cards-container" id="pricingContainer"></div>
+
+    <script>
+      function createPricingCard(
+        title,
+        price,
+        features,
+        buttonText,
+        isPopular = false
+      ) {
+        const card = document.createElement("div");
+        card.className = `pricing-card ${
+          isPopular ? "pricing-card--popular" : ""
+        }`;
+
+        // Create features list HTML
+        const featuresHtml = features
+          .map((feature) => {
+            const disabledClass = feature.disabled
+              ? "pricing-card__feature--disabled"
+              : "";
+            return `<li class="pricing-card__feature ${disabledClass}">${feature.text}</li>`;
+          })
+          .join("");
+
+        card.innerHTML = `
+                ${
+                  isPopular
+                    ? '<div class="pricing-card__popular-badge">Most Popular</div>'
+                    : ""
+                }
+                <div class="pricing-card__header">
+                    <h2 class="pricing-card__title">${title}</h2>
+                    <div class="pricing-card__price">$${price}</div>
+                    <div class="pricing-card__period">per month</div>
+                </div>
+                <ul class="pricing-card__features">
+                    ${featuresHtml}
+                </ul>
+                <button class="pricing-card__button">${buttonText}</button>
+            `;
+
+        // Add button interaction
+        const button = card.querySelector(".pricing-card__button");
+        button.addEventListener("click", function () {
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            this.style.transform = "";
+            alert(`Thank you for choosing ${title}!`);
+          }, 150);
+        });
+
+        return card;
+      }
+
+      // Example usage
+      const container = document.getElementById("pricingContainer");
+
+      const basicFeatures = [
+        { text: "10GB Storage", disabled: false },
+        { text: "50GB Bandwidth", disabled: false },
+        { text: "24/7 Support", disabled: true },
+        { text: "SSL Certificate", disabled: true },
+      ];
+
+      const proFeatures = [
+        { text: "50GB Storage", disabled: false },
+        { text: "200GB Bandwidth", disabled: false },
+        { text: "24/7 Support", disabled: false },
+        { text: "SSL Certificate", disabled: false },
+        { text: "Priority Support", disabled: false },
+      ];
+
+      const enterpriseFeatures = [
+        { text: "Unlimited Storage", disabled: false },
+        { text: "Unlimited Bandwidth", disabled: false },
+        { text: "24/7 Support", disabled: false },
+        { text: "SSL Certificate", disabled: false },
+        { text: "Priority Support", disabled: false },
+        { text: "Custom Domain", disabled: false },
+      ];
+
+      container.appendChild(
+        createPricingCard("Basic", "9.99", basicFeatures, "Get Started")
+      );
+      container.appendChild(
+        createPricingCard(
+          "Professional",
+          "19.99",
+          proFeatures,
+          "Get Started",
+          true
+        )
+      );
+      container.appendChild(
+        createPricingCard(
+          "Enterprise",
+          "29.99",
+          enterpriseFeatures,
+          "Contact Sales"
+        )
+      );
+    </script>
+  </body>
+</html>

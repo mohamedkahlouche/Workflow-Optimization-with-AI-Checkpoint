@@ -1,0 +1,19 @@
+I need to fix this broken pricing card component and refactor it into a reusable component. Here are the issues I've identified:
+
+1. CSS typo: "box-shdow" should be "box-shadow"
+2. Unclosed <h2> tag in the title
+3. Non-responsive design with fixed width
+4. Poor hover states and visual feedback
+5. Basic styling that needs improvement
+
+Please:
+1. Fix all layout and styling issues
+2. Make it fully responsive
+3. Improve the visual design with better shadows, spacing, and hover effects
+4. Refactor into a reusable JavaScript function that takes parameters for title, price, and features
+5. Add proper button interactions and mobile responsiveness
+6. Use BEM-like naming convention for CSS classes
+7. Ensure the component is centered and looks good on all devices
+
+The reusable component should have this interface:
+createPricingCard(title, price, features, buttonText)
